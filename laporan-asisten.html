@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#94ddf6">
-<title>Laporan Asisten · Kumon Udayana</title>
+<title>Laporan Asisten · Kumon Raya Sidan</title>
 <style>
 
 :root{--ink:#102e46;--blue:#075aaa;--sky:#94ddf6;--muted:#50687a;--line:#d5e3e9;--paper:#f2f7f9;--red:#ae2836;--green:#08704e;--amber:#925000}
@@ -264,7 +264,7 @@ tr.nol .rekapBar{display:none}
 <body>
 <section class="gate show" id="login" aria-label="Laporan kehadiran asisten">
 <div class="gatewrap">
- <div class="sky"><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 46" width="42" height="40"><circle cx="24" cy="11" r="8.2" fill="#FFBC35"/><path fill="#095493" d="M3 12q12 1 19 10v20Q14 34 3 33zM45 12Q33 13 26 22v20q8-8 19-9z"/><path stroke="#91dbf6" stroke-width="2" fill="none" stroke-linecap="round" d="M8 20q6 1 10 6M40 20q-6 1-10 6"/></svg>Kumon Udayana</div>
+ <div class="sky"><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 46" width="42" height="40"><circle cx="24" cy="11" r="8.2" fill="#FFBC35"/><path fill="#095493" d="M3 12q12 1 19 10v20Q14 34 3 33zM45 12Q33 13 26 22v20q8-8 19-9z"/><path stroke="#91dbf6" stroke-width="2" fill="none" stroke-linecap="round" d="M8 20q6 1 10 6M40 20q-6 1-10 6"/></svg>Kumon Raya Sidan</div>
  <div class="timeblock"><div id="gateDate"></div><strong id="gateClock"></strong><span>WITA</span></div>
  <svg class="bali" preserveAspectRatio="xMaxYMax meet" viewBox="0 0 700 505" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -346,7 +346,7 @@ tr.nol .rekapBar{display:none}
  </div>
 </div>
 </section>
-<header class="mast"><div class="shell"><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 46" width="42" height="40"><circle cx="24" cy="11" r="8.2" fill="#FFBC35"/><path fill="#095493" d="M3 12q12 1 19 10v20Q14 34 3 33zM45 12Q33 13 26 22v20q8-8 19-9z"/><path stroke="#91dbf6" stroke-width="2" fill="none" stroke-linecap="round" d="M8 20q6 1 10 6M40 20q-6 1-10 6"/></svg>Kumon Udayana</div><button id="btnKeluar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H4v18h6M9 12h12M16 7l5 5-5 5"/></svg><span>Keluar</span></button></div></header>
+<header class="mast"><div class="shell"><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 46" width="42" height="40"><circle cx="24" cy="11" r="8.2" fill="#FFBC35"/><path fill="#095493" d="M3 12q12 1 19 10v20Q14 34 3 33zM45 12Q33 13 26 22v20q8-8 19-9z"/><path stroke="#91dbf6" stroke-width="2" fill="none" stroke-linecap="round" d="M8 20q6 1 10 6M40 20q-6 1-10 6"/></svg>Kumon Raya Sidan</div><button id="btnKeluar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H4v18h6M9 12h12M16 7l5 5-5 5"/></svg><span>Keluar</span></button></div></header>
 <main class="shell report">
  <div class="reportHeading"><div><h1>Laporan kehadiran asisten</h1><p id="subjudul"></p></div>
  <div class="refresh" aria-live="polite"><span id="status"></span><span id="updated"></span></div></div>
@@ -585,10 +585,10 @@ async function muat(diam) {
 }
 setInterval(tampilWaktu, 1000);
 
-/* Halaman ini khusus Kumon Udayana: asisten yang kolom Cabang-nya bukan Raya Sidan (Sidan punya laporan-asisten-sidan.html). */
+/* Halaman ini khusus Kumon Raya Sidan: hanya asisten yang kolom Cabang-nya Raya Sidan. */
 const CABANG_HALAMAN = /sidan/i;
 function saringCabang(d) {
-  const cocok = x => !CABANG_HALAMAN.test(String((x && x.cabang) || ''));
+  const cocok = x => CABANG_HALAMAN.test(String((x && x.cabang) || ''));
   if (Array.isArray(d.rekap)) {
     const ids = {};
     d.rekap = d.rekap.filter(cocok); d.rekap.forEach(x => { ids[x.id] = true; });
